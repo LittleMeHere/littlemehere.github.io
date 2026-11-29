@@ -9,7 +9,7 @@
   --muted: #7a7062;     /* footer, small labels */
   --rule: #d8cdb8;      /* hairlines */
   --link: #3d5a47;      /* links: a deep library green */
-  --shadow: 0 1px 2px rgba(60, 45, 25, 0.08), 0 8px 24px rgba(60, 45, 25, 0.08);
+  --shadow: inset 0 2px 6px rgba(60, 45, 25, 0.12), inset 0 0 0 1px rgba(60, 45, 25, 0.07);
   --todo: #f1df9e; --todo-fg: #5a4400;
   --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; /* headings */
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* reading text */
@@ -19,7 +19,7 @@
   :root:not([data-theme="light"]) {
     --desk: #161411; --sheet: #211e1a; --ink: #ddd5c6; --ink-strong: #f2ebdd;
     --muted: #9b9181; --rule: #3a342c; --link: #9cc6ad;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     --todo: #4a3f1c; --todo-fg: #f3d77a;
     color-scheme: dark;
   }
@@ -27,7 +27,7 @@
 :root[data-theme="dark"] {
     --desk: #161411; --sheet: #211e1a; --ink: #ddd5c6; --ink-strong: #f2ebdd;
     --muted: #9b9181; --rule: #3a342c; --link: #9cc6ad;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     --todo: #4a3f1c; --todo-fg: #f3d77a;
     color-scheme: dark;
   }
