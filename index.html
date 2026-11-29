@@ -9,6 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Apply the saved light/dark choice before the page draws, so it doesn't flash.
+  try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+
 </head>
 <body>
 
@@ -16,6 +21,10 @@
   <nav class="masthead-inner" aria-label="Site">
     <a class="site-title" href="./">LittleMeHere</a>
     <a href="#research">research</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span id="theme-label">dark</span>
+    </button>
   </nav>
 </header>
 
@@ -56,6 +65,20 @@
     var a = document.getElementById("email-link");
     var rev = function (t) { return t.split("").reverse().join(""); };
     a.href = "mailto:" + rev(a.dataset.u) + "@" + rev(a.dataset.d);
+  })();
+</script>
+<script>
+  // Light / dark toggle. Starts from the visitor's system setting; a click overrides it and is remembered.
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("theme-toggle"), label = document.getElementById("theme-label");
+    var current = function () { return root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); };
+    var show = function () { label.textContent = current() === "dark" ? "light" : "dark"; };
+    btn.addEventListener("click", function () {
+      root.dataset.theme = current() === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      show();
+    });
+    show();
   })();
 </script>
 </body>

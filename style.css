@@ -15,7 +15,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --desk: #161411; --sheet: #211e1a; --ink: #ddd5c6; --ink-strong: #f2ebdd;
     --muted: #9b9181; --rule: #3a342c; --link: #9cc6ad;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
@@ -23,6 +23,13 @@
     color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+    --desk: #161411; --sheet: #211e1a; --ink: #ddd5c6; --ink-strong: #f2ebdd;
+    --muted: #9b9181; --rule: #3a342c; --link: #9cc6ad;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --todo: #4a3f1c; --todo-fg: #f3d77a;
+    color-scheme: dark;
+  }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -47,6 +54,17 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .masthead .site-title { font-size: 1.35rem; font-weight: 600; }
 .masthead a:not(.site-title) { font-size: 1.05rem; color: var(--muted); }
 .masthead a:hover { color: var(--link); }
+
+/* Light / dark toggle */
+.theme-toggle {
+  margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 0.4rem;
+  font: inherit; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.08em;
+  color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px;
+  padding: 0.15rem 0.75rem 0.25rem; cursor: pointer;
+}
+.theme-toggle:hover { color: var(--link); border-color: var(--link); }
+.theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.theme-toggle svg { width: 0.95rem; height: 0.95rem; }
 
 /* Link column and the sheet */
 .page {
@@ -97,6 +115,9 @@ strong { color: var(--ink-strong); }
 /* Phones: one column */
 @media (max-width: 820px) {
   body { font-size: 18px; }
+  .masthead-inner { flex-wrap: nowrap; gap: 1.1rem; }
+  .masthead .site-title { font-size: 1.2rem; }
+  .theme-toggle { padding: 0.1rem 0.55rem 0.2rem; }
   .page { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-top: 1.4rem; padding-bottom: 2.5rem; }
   .author-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; padding-top: 0; }
   .content { padding: 1.6rem 1.2rem 2rem; }
