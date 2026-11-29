@@ -59,19 +59,18 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .theme-toggle {
   margin-left: auto; align-self: center; display: inline-flex; align-items: center; gap: 0.4rem;
   font: inherit; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.08em;
-  color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 999px;
-  padding: 0.15rem 0.75rem 0.25rem; cursor: pointer;
+  color: var(--muted); background: transparent; border: 0; padding: 0; cursor: pointer;
 }
-.theme-toggle:hover { color: var(--link); border-color: var(--link); }
+.theme-toggle:hover { color: var(--link); }
 .theme-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .theme-toggle svg { width: 0.95rem; height: 0.95rem; }
 
 /* Link column and the sheet */
 .page {
-  flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 2.5rem 16px 4rem;
+  flex: 1; width: 100%; max-width: calc(960px + 32px); margin: 0 auto; padding: 2.5rem 16px 4rem;
   display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 2.5rem; align-items: start;
 }
-.author-links { list-style: none; margin: 0; padding: 0.4rem 0 0; display: grid; gap: 0.7rem; }
+.author-links { list-style: none; margin: 0; padding: 2.75rem 0 0; display: grid; gap: 0.7rem; }
 .author-links li { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
 .author-links svg { width: 1.05rem; height: 1.05rem; flex: none; color: var(--muted); }
 .author-links a {
@@ -81,7 +80,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 .content {
   min-width: 0; background: var(--sheet); box-shadow: var(--shadow);
-  border-radius: 2px; padding: 2.6rem 3rem 3rem; max-width: 44rem;
+  border-radius: 2px; padding: 2.6rem 3rem 3rem;
 }
 .content > p { margin: 0 0 1rem; hyphens: auto; }
 .content > p:first-of-type::first-letter {
@@ -117,7 +116,6 @@ strong { color: var(--ink-strong); }
   body { font-size: 18px; }
   .masthead-inner { flex-wrap: nowrap; gap: 1.1rem; }
   .masthead .site-title { font-size: 1.2rem; }
-  .theme-toggle { padding: 0.1rem 0.55rem 0.2rem; }
   .page { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-top: 1.4rem; padding-bottom: 2.5rem; }
   .author-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; padding-top: 0; }
   .content { padding: 1.6rem 1.2rem 2rem; }
